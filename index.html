@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pozemok na mape</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    .wrap {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .header {
+      padding: 12px 16px;
+      border-bottom: 1px solid #ddd;
+      background: #f8f9fa;
+    }
+    .header h1 {
+      margin: 0 0 6px 0;
+      font-size: 20px;
+    }
+    .header p {
+      margin: 0;
+      color: #555;
+      font-size: 14px;
+    }
+    #map {
+      flex: 1;
+      min-height: 420px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>Pozemok 1</h1>
+      <p>Jednoduché zobrazenie polygonu pomocou Leaflet + OpenStreetMap.</p>
+    </div>
+    <div id="map"></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    const polygonCoords = [
+      [49.230260970810555, 18.72972970271516],
+      [49.229803180358566, 18.729837861916543],
+      [49.22981102823064, 18.73013029234991],
+      [49.23017987681108, 18.73027049872207],
+      [49.230260970810555, 18.72972970271516]
+    ];
+
+    const map = L.map('map');
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 22,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const polygon = L.polygon(polygonCoords, {
+      color: '#2563eb',
+      weight: 2,
+      fillColor: '#60a5fa',
+      fillOpacity: 0.35
+    }).addTo(map);
+
+    polygon.bindPopup(`
+      <strong>Pozemok 1</strong><br>
+      Počet vrcholov: ${polygonCoords.length - 1}
+    `);
+
+    map.fitBounds(polygon.getBounds(), { padding: [20, 20] });
+  </script>
+</body>
+</html>
